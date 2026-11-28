@@ -7,15 +7,17 @@ description: Build an interactive 3D simulator of a real machine or mechanism (a
 
 One machine, one page. The visitor sees the thing run, presses a button, and the part doing the work opens up while the gauges around it read the real numbers. Left alone, the page tours itself with a cursor. The same code records a film of the tour, frame by frame, with a score built on the same timeline.
 
-`SKILL_DIR` below is the folder this file lives in. Builds and renders go to `./teardown-out` of the folder you run from.
+`SKILL_DIR` below is the folder this file lives in: `${CLAUDE_SKILL_DIR}`. Set it once in the shell with `SKILL_DIR="${CLAUDE_SKILL_DIR}"`. Builds and renders go to `./teardown-out` of the folder you run from.
 
 ## First run
 
+Once per install, and once per session in a Claude Code cloud session (the container starts fresh):
+
 ```
-cd "$SKILL_DIR" && npm install && npx playwright install chromium
+cd "$SKILL_DIR" && { test -d node_modules || npm install; } && { test -e /opt/pw-browsers/chromium || npx playwright install chromium; }
 ```
 
-The pages need nothing else. The video needs `ffmpeg` on PATH and the score needs Python 3 (standard library only). Set `FFMPEG`, `PYTHON` or `CHROMIUM` to point at other binaries.
+A cloud session already has a Chromium at `/opt/pw-browsers/chromium`; `paths.mjs` picks it up, so skip the download there. The pages need nothing else. The video needs `ffmpeg` on PATH and the score needs Python 3 (standard library only). Set `FFMPEG`, `PYTHON` or `CHROMIUM` to point at other binaries.
 
 ## The 3 examples
 

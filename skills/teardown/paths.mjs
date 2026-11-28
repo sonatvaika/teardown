@@ -1,6 +1,7 @@
 // Paths and browser flags for the kit. Everything resolves from this folder, so the skill runs wherever it is installed.
 // Override any of them with an environment variable.
 
+import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,8 +14,10 @@ export const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'pyt
 
 // three, esbuild, fonts and playwright: `npm install` in this folder puts them here.
 export const DEPS = process.env.TEARDOWN_DEPS || path.join(ROOT, 'node_modules');
-// Unset: playwright uses the Chromium that `npx playwright install chromium` downloaded.
-export const CHROMIUM = process.env.CHROMIUM || undefined;
+// Unset: playwright uses the Chromium that `npx playwright install chromium` downloaded, except in a Claude Code
+// cloud session, where the browser download is skipped and a Chromium is pre-installed at /opt/pw-browsers/chromium.
+const CLOUD_CHROMIUM = '/opt/pw-browsers/chromium';
+export const CHROMIUM = process.env.CHROMIUM || (fs.existsSync(CLOUD_CHROMIUM) ? CLOUD_CHROMIUM : undefined);
 // Real GPU WebGL instead of a software rasteriser. On Windows d3d11 plus --force_high_performance_gpu keeps ANGLE off
 // an integrated GPU when a discrete one exists. capture.mjs prints the GPU it got on every run.
 export const CHROMIUM_ARGS = [

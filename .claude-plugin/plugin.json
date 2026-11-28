@@ -1,0 +1,13 @@
+{
+  "name": "teardown",
+  "version": "1.0.0",
+  "description": "Turns any machine into an interactive 3D simulator you can take apart, as one offline HTML page, and records it to a 60 fps video with a synced procedural score.",
+  "author": {
+    "name": "sonatvaika",
+    "url": "https://github.com/sonatvaika"
+  },
+  "homepage": "https://github.com/sonatvaika/teardown",
+  "repository": "https://github.com/sonatvaika/teardown",
+  "license": "MIT",
+  "keywords": ["3d", "simulator", "three.js", "teardown", "cutaway", "visual-explainer", "video"]
+}
